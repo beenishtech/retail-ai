@@ -1,0 +1,7 @@
+pandas
+matplotlib
+requests
+chromadb
+scikit-learn
+streamlit
+tokenizers<1.0

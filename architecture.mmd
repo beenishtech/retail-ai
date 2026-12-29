@@ -1,0 +1,20 @@
+flowchart TD
+  U[User: CLI or Streamlit] --> M[Manager Agent]
+  M --> D[Data Analyst Agent]
+  M --> C[Classification Agent]
+  M --> K[Knowledge Agent]
+  M --> R[Recommendation Agent]
+  CSV[(orders, products, reviews)] --> P[analysis.py: cleaning and metrics]
+  P --> D
+  P --> C
+  DOC[(6 company documents)] --> CH[Chunking and embeddings] --> V[(ChromaDB)]
+  V --> K
+  D --> R
+  C --> R
+  V --> R
+  K -.-> L[Gemini or Groq]
+  R -.-> L
+  R --> A[Combined answer with citations]
+  D --> A
+  C --> A
+  K --> A
