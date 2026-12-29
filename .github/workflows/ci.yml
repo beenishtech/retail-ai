@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt fastapi httpx
+      - run: python -m unittest -v
+      - run: python -c "from fastapi.testclient import TestClient; from server import app; c=TestClient(app); assert c.get('/').status_code==200; assert c.get('/api/ask', params={'q':'Which city has the highest sales?'}).status_code==200"

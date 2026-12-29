@@ -1,6 +1,5 @@
-﻿.env
+.env
 .venv/
 __pycache__/
 *.pyc
 vector_db/
-outputs/

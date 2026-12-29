@@ -1,0 +1,397 @@
+
+======================================================================
+Q: What is the total revenue of the company?
+Manager -> Data Analyst
+
+--- Data Analyst ---
+Total net revenue: PKR 96,508,360 (before discount 107,295,600; Completed orders only).
+
+======================================================================
+Q: Which product generated the highest revenue?
+Manager -> Data Analyst
+
+--- Data Analyst ---
+Highest revenue product: Cooler (PKR 24,508,150).
+Top 5 by revenue:
+product_name
+Cooler        24508150
+Air Fryer     16989300
+Headphones     8948950
+Fan            8521250
+Webcam         7394535
+
+======================================================================
+Q: Which city has the highest sales?
+Manager -> Data Analyst
+
+--- Data Analyst ---
+Highest sales city: Karachi.
+Net revenue by city (PKR):
+city
+Karachi      20130195
+Multan       20064055
+Peshawar     19368995
+Lahore       18889125
+Islamabad    18055990
+
+======================================================================
+Q: Which product has the highest defect complaint rate?
+Manager -> Classification
+
+--- Classification ---
+Most common complaint category: Delivery (190 reviews).
+Most defect complaints: Earbuds (37).
+Highest defect complaint rate: Earbuds (8.79% of delivered orders).
+
+Reviews by category:
+category
+Positive Feedback    639
+Delivery             190
+Product Defect       184
+Billing              102
+Order Fulfillment     85
+
+Defects by product:
+              defects  defect_rate_pct  complaints
+product_name                                      
+Earbuds            37             8.79          70
+Headphones         22             5.33          66
+Mouse              20             5.21          45
+Speaker            14             3.67          35
+Cooler             14             3.43          41
+Lamp               13             3.45          44
+
+Most frequent complaints:
+review_text
+The casing cracked during normal use.       41
+The product keeps switching off.            41
+Tracking stopped updating.                  40
+The parcel arrived at the wrong address.    40
+The power button is broken.                 37
+My order arrived three days late.           37
+
+Feedback by product category:
+category          Billing  Delivery  Order Fulfillment  Positive Feedback  Product Defect
+product_category                                                                         
+Audio                  21        54                 23                150              73
+Cooling                20        32                 17                114              21
+Kitchen                34        42                 25                161              38
+Office                 27        62                 20                214              52
+
+======================================================================
+Q: What is the company's return policy?
+Manager -> Knowledge (RAG)
+
+--- Knowledge (RAG) ---
+Relevant policy text (no LLM available, check that it answers your question):
+- Return Policy: Customers can return unopened products within 14 days of delivery with valid proof of purchase. [Return_Policy.txt#1]
+- Return Policy: Opened earbuds cannot be returned for a change of mind. Defective products are covered under warranty policies. [Return_Policy.txt#2]
+
+======================================================================
+Q: What is the warranty period for earbuds?
+Manager -> Knowledge (RAG)
+
+--- Knowledge (RAG) ---
+Relevant policy text (no LLM available, check that it answers your question):
+- Product Catalog: Earbuds: category Audio, price PKR 3700. Audio products have a six-month warranty. [Product_Catalog.txt#8]
+- Warranty Policy: After seven days, eligible products qualify for repair during their warranty period. [Warranty_Policy.txt#2]
+- Return Policy: Opened earbuds cannot be returned for a change of mind. Defective products are covered under warranty policies. [Return_Policy.txt#2]
+- Product Catalog: Audio products have a six-month warranty. All other products have a twelve-month warranty. [Product_Catalog.txt#1]
+
+======================================================================
+Q: Can a customer return an opened product?
+Manager -> Knowledge (RAG)
+
+--- Knowledge (RAG) ---
+Relevant policy text (no LLM available, check that it answers your question):
+- Return Policy: Customers can return unopened products within 14 days of delivery with valid proof of purchase. [Return_Policy.txt#1]
+- Return Policy: Opened earbuds cannot be returned for a change of mind. Defective products are covered under warranty policies. [Return_Policy.txt#2]
+- Order Fulfillment: Customers must provide their order ID and photographs of the received items. [Order_Fulfillment.txt#2]
+
+======================================================================
+Q: Can a customer replace defective earbuds after five days?
+Manager -> Knowledge (RAG)
+
+--- Knowledge (RAG) ---
+Relevant policy text (no LLM available, check that it answers your question):
+- Warranty Policy: Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. [Warranty_Policy.txt#1]
+- Return Policy: Opened earbuds cannot be returned for a change of mind. Defective products are covered under warranty policies. [Return_Policy.txt#2]
+- Return Policy: Customers can return unopened products within 14 days of delivery with valid proof of purchase. [Return_Policy.txt#1]
+- Product Catalog: Earbuds: category Audio, price PKR 3700. Audio products have a six-month warranty. [Product_Catalog.txt#8]
+
+======================================================================
+Q: Which products should management investigate first?
+Manager -> Data Analyst, Classification, Recommendation, Manager (combined answer)
+
+--- Data Analyst ---
+Highest revenue product: Cooler (PKR 24,508,150).
+Top 5 by revenue:
+product_name
+Cooler        24508150
+Air Fryer     16989300
+Headphones     8948950
+Fan            8521250
+Webcam         7394535
+
+--- Classification ---
+Most common complaint category: Delivery (190 reviews).
+Most defect complaints: Earbuds (37).
+Highest defect complaint rate: Earbuds (8.79% of delivered orders).
+
+Reviews by category:
+category
+Positive Feedback    639
+Delivery             190
+Product Defect       184
+Billing              102
+Order Fulfillment     85
+
+Defects by product:
+              defects  defect_rate_pct  complaints
+product_name                                      
+Earbuds            37             8.79          70
+Headphones         22             5.33          66
+Mouse              20             5.21          45
+Speaker            14             3.67          35
+Cooler             14             3.43          41
+Lamp               13             3.45          44
+
+Most frequent complaints:
+review_text
+The casing cracked during normal use.       41
+The product keeps switching off.            41
+Tracking stopped updating.                  40
+The parcel arrived at the wrong address.    40
+The power button is broken.                 37
+My order arrived three days late.           37
+
+Feedback by product category:
+category          Billing  Delivery  Order Fulfillment  Positive Feedback  Product Defect
+product_category                                                                         
+Audio                  21        54                 23                150              73
+Cooling                20        32                 17                114              21
+Kitchen                34        42                 25                161              38
+Office                 27        62                 20                214              52
+
+--- Recommendation ---
+Investigate first (score: 50% defect rate, 20% return rate, 30% revenue):
+              defects  defect_rate_pct  return_rate_pct         net
+product_name                                                       
+Earbuds            37             8.79             6.41   3864095.0
+Cooler             14             3.43             8.33  24508150.0
+Headphones         22             5.33             5.33   8948950.0
+
+Actions by complaint category (most frequent first):
+1. Delivery: 190 complaints, mostly for Headphones. Common issues: Tracking stopped updating. / The parcel arrived at the wrong address.
+   Apply policy: Karachi and Lahore deliveries take 2-4 business days. [Delivery_Policy.txt#1] Islamabad, Multan and Peshawar deliveries take 3-6 business days. [Delivery_Policy.txt#2] Delayed orders must be escalated to the courier team. [Delivery_Policy.txt#3]
+2. Product Defect: 184 complaints, mostly for Earbuds. Common issues: The casing cracked during normal use. / The product keeps switching off.
+   Apply policy: Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. [Warranty_Policy.txt#1] After seven days, eligible products qualify for repair during their warranty period. [Warranty_Policy.txt#2] Accidental damage is excluded. [Warranty_Policy.txt#3]
+3. Billing: 102 complaints, mostly for Kettle. Common issues: I was charged an additional fee. / My refund is still pending.
+   Apply policy: Approved refunds take 5-7 business days. [Billing_Policy.txt#1] Duplicate charges must be reported with both transaction references. [Billing_Policy.txt#2] Refunds are issued through the original payment method. [Billing_Policy.txt#3]
+4. Order Fulfillment: 85 complaints, mostly for Blender. Common issues: Part of my order was missing. / The box was empty.
+   Apply policy: Missing or incorrect products must be reported within 48 hours of delivery. [Order_Fulfillment.txt#1] Customers must provide their order ID and photographs of the received items. [Order_Fulfillment.txt#2]
+
+--- Manager (combined answer) ---
+Net revenue PKR 96,508,360, led by Cooler. Biggest complaint area: Delivery (190 reviews). Highest defect rate: Earbuds (8.79%). See the recommendations above for actions.
+
+======================================================================
+Q: Analyze customer complaints and recommend improvements.
+Manager -> Data Analyst, Classification, Recommendation, Manager (combined answer)
+
+--- Data Analyst ---
+Total net revenue: PKR 96,508,360.
+Top 5:
+product_name
+Cooler        24508150
+Air Fryer     16989300
+Headphones     8948950
+Fan            8521250
+Webcam         7394535
+
+--- Classification ---
+Most common complaint category: Delivery (190 reviews).
+Most defect complaints: Earbuds (37).
+Highest defect complaint rate: Earbuds (8.79% of delivered orders).
+
+Reviews by category:
+category
+Positive Feedback    639
+Delivery             190
+Product Defect       184
+Billing              102
+Order Fulfillment     85
+
+Defects by product:
+              defects  defect_rate_pct  complaints
+product_name                                      
+Earbuds            37             8.79          70
+Headphones         22             5.33          66
+Mouse              20             5.21          45
+Speaker            14             3.67          35
+Cooler             14             3.43          41
+Lamp               13             3.45          44
+
+Most frequent complaints:
+review_text
+The casing cracked during normal use.       41
+The product keeps switching off.            41
+Tracking stopped updating.                  40
+The parcel arrived at the wrong address.    40
+The power button is broken.                 37
+My order arrived three days late.           37
+
+Feedback by product category:
+category          Billing  Delivery  Order Fulfillment  Positive Feedback  Product Defect
+product_category                                                                         
+Audio                  21        54                 23                150              73
+Cooling                20        32                 17                114              21
+Kitchen                34        42                 25                161              38
+Office                 27        62                 20                214              52
+
+--- Recommendation ---
+Investigate first (score: 50% defect rate, 20% return rate, 30% revenue):
+              defects  defect_rate_pct  return_rate_pct         net
+product_name                                                       
+Earbuds            37             8.79             6.41   3864095.0
+Cooler             14             3.43             8.33  24508150.0
+Headphones         22             5.33             5.33   8948950.0
+
+Actions by complaint category (most frequent first):
+1. Delivery: 190 complaints, mostly for Headphones. Common issues: Tracking stopped updating. / The parcel arrived at the wrong address.
+   Apply policy: Karachi and Lahore deliveries take 2-4 business days. [Delivery_Policy.txt#1] Islamabad, Multan and Peshawar deliveries take 3-6 business days. [Delivery_Policy.txt#2] Delayed orders must be escalated to the courier team. [Delivery_Policy.txt#3]
+2. Product Defect: 184 complaints, mostly for Earbuds. Common issues: The casing cracked during normal use. / The product keeps switching off.
+   Apply policy: Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. [Warranty_Policy.txt#1] After seven days, eligible products qualify for repair during their warranty period. [Warranty_Policy.txt#2] Accidental damage is excluded. [Warranty_Policy.txt#3]
+3. Billing: 102 complaints, mostly for Kettle. Common issues: I was charged an additional fee. / My refund is still pending.
+   Apply policy: Approved refunds take 5-7 business days. [Billing_Policy.txt#1] Duplicate charges must be reported with both transaction references. [Billing_Policy.txt#2] Refunds are issued through the original payment method. [Billing_Policy.txt#3]
+4. Order Fulfillment: 85 complaints, mostly for Blender. Common issues: Part of my order was missing. / The box was empty.
+   Apply policy: Missing or incorrect products must be reported within 48 hours of delivery. [Order_Fulfillment.txt#1] Customers must provide their order ID and photographs of the received items. [Order_Fulfillment.txt#2]
+
+--- Manager (combined answer) ---
+Net revenue PKR 96,508,360, led by Cooler. Biggest complaint area: Delivery (190 reviews). Highest defect rate: Earbuds (8.79%). See the recommendations above for actions.
+
+======================================================================
+Q: Generate an overall business performance summary.
+Manager -> Data Analyst, Classification, Recommendation, Manager (combined answer)
+
+--- Data Analyst ---
+Total net revenue: PKR 96,508,360 (before discount 107,295,600; Completed orders only).
+
+Highest revenue product: Cooler (PKR 24,508,150).
+Top 5 by revenue:
+product_name
+Cooler        24508150
+Air Fryer     16989300
+Headphones     8948950
+Fan            8521250
+Webcam         7394535
+
+Monthly net revenue (PKR):
+month
+2026-01    16068925
+2026-02    14758945
+2026-03    16815095
+2026-04    15413310
+2026-05    16411805
+2026-06    17040280
+Best month: 2026-06, weakest: 2026-02.
+
+Highest sales city: Karachi.
+Net revenue by city (PKR):
+city
+Karachi      20130195
+Multan       20064055
+Peshawar     19368995
+Lahore       18889125
+Islamabad    18055990
+
+Online vs Store (Completed):
+         orders  units       net
+channel                         
+Online     2231   6726  48322790
+Store      2274   6696  48185570
+
+Orders by status (value in PKR):
+           orders     value
+status                     
+Cancelled     210   4477975
+Completed    4505  96508360
+Returned      285   6440855
+
+--- Classification ---
+Most common complaint category: Delivery (190 reviews).
+Most defect complaints: Earbuds (37).
+Highest defect complaint rate: Earbuds (8.79% of delivered orders).
+
+Reviews by category:
+category
+Positive Feedback    639
+Delivery             190
+Product Defect       184
+Billing              102
+Order Fulfillment     85
+
+Defects by product:
+              defects  defect_rate_pct  complaints
+product_name                                      
+Earbuds            37             8.79          70
+Headphones         22             5.33          66
+Mouse              20             5.21          45
+Speaker            14             3.67          35
+Cooler             14             3.43          41
+Lamp               13             3.45          44
+
+Most frequent complaints:
+review_text
+The casing cracked during normal use.       41
+The product keeps switching off.            41
+Tracking stopped updating.                  40
+The parcel arrived at the wrong address.    40
+The power button is broken.                 37
+My order arrived three days late.           37
+
+Feedback by product category:
+category          Billing  Delivery  Order Fulfillment  Positive Feedback  Product Defect
+product_category                                                                         
+Audio                  21        54                 23                150              73
+Cooling                20        32                 17                114              21
+Kitchen                34        42                 25                161              38
+Office                 27        62                 20                214              52
+
+--- Recommendation ---
+Investigate first (score: 50% defect rate, 20% return rate, 30% revenue):
+              defects  defect_rate_pct  return_rate_pct         net
+product_name                                                       
+Earbuds            37             8.79             6.41   3864095.0
+Cooler             14             3.43             8.33  24508150.0
+Headphones         22             5.33             5.33   8948950.0
+
+Actions by complaint category (most frequent first):
+1. Delivery: 190 complaints, mostly for Headphones. Common issues: Tracking stopped updating. / The parcel arrived at the wrong address.
+   Apply policy: Karachi and Lahore deliveries take 2-4 business days. [Delivery_Policy.txt#1] Islamabad, Multan and Peshawar deliveries take 3-6 business days. [Delivery_Policy.txt#2] Delayed orders must be escalated to the courier team. [Delivery_Policy.txt#3]
+2. Product Defect: 184 complaints, mostly for Earbuds. Common issues: The casing cracked during normal use. / The product keeps switching off.
+   Apply policy: Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. [Warranty_Policy.txt#1] After seven days, eligible products qualify for repair during their warranty period. [Warranty_Policy.txt#2] Accidental damage is excluded. [Warranty_Policy.txt#3]
+3. Billing: 102 complaints, mostly for Kettle. Common issues: I was charged an additional fee. / My refund is still pending.
+   Apply policy: Approved refunds take 5-7 business days. [Billing_Policy.txt#1] Duplicate charges must be reported with both transaction references. [Billing_Policy.txt#2] Refunds are issued through the original payment method. [Billing_Policy.txt#3]
+4. Order Fulfillment: 85 complaints, mostly for Blender. Common issues: Part of my order was missing. / The box was empty.
+   Apply policy: Missing or incorrect products must be reported within 48 hours of delivery. [Order_Fulfillment.txt#1] Customers must provide their order ID and photographs of the received items. [Order_Fulfillment.txt#2]
+
+--- Manager (combined answer) ---
+Net revenue PKR 96,508,360, led by Cooler. Biggest complaint area: Delivery (190 reviews). Highest defect rate: Earbuds (8.79%). See the recommendations above for actions.
+
+======================================================================
+Q: Compare online and store sales.
+Manager -> Data Analyst
+
+--- Data Analyst ---
+Online vs Store (Completed):
+         orders  units       net
+channel                         
+Online     2231   6726  48322790
+Store      2274   6696  48185570
+
+======================================================================
+Q: Do you offer international shipping to Dubai?
+Manager -> Knowledge (RAG)
+
+--- Knowledge (RAG) ---
+The company documents do not contain enough information to answer this.
